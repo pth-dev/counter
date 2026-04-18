@@ -1,13 +1,47 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
+import { ChangeEvent, useEffect, useMemo, useState } from "react";
+import { BookOpen, Camera, Settings, Sparkles } from "lucide-react";
 
-const STORAGE_KEY = "day-counter-target-date";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+const STORAGE_KEY = "couple-profile-v1";
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+type CoupleProfile = {
+  startDate: string;
+  leftName: string;
+  rightName: string;
+  leftAvatar: string;
+  rightAvatar: string;
+  backgroundImage: string;
+};
 
 type BadgeNavigator = Navigator & {
   setAppBadge?: (count?: number) => Promise<void>;
   clearAppBadge?: () => Promise<void>;
+};
+
+const defaultProfile: CoupleProfile = {
+  startDate: getTodayInputValue(),
+  leftName: "híu",
+  rightName: "Chíp",
+  leftAvatar: "/avatar-left-default.svg",
+  rightAvatar: "/avatar-right-default.svg",
+  backgroundImage: "/couple-bg-default.svg",
 };
 
 function getTodayInputValue() {
@@ -28,6 +62,15 @@ function parseInputDate(value: string) {
   return new Date(year, month - 1, day);
 }
 
+function fileToDataUrl(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error("Could not read selected image."));
+    reader.readAsDataURL(file);
+  });
+}
+
 function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
@@ -46,7 +89,7 @@ function urlBase64ToUint8Array(base64String: string) {
 }
 
 export default function Home() {
-  const [targetDate, setTargetDate] = useState(getTodayInputValue());
+  const [profile, setProfile] = useState<CoupleProfile>(defaultProfile);
   const [now, setNow] = useState<Date>(new Date());
   const [status, setStatus] = useState("Ready");
   const [notificationPermission, setNotificationPermission] = useState<NotificationPermission | "unsupported">("default");
@@ -77,7 +120,12 @@ export default function Home() {
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      setTargetDate(saved);
+      try {
+        const parsed = JSON.parse(saved) as Partial<CoupleProfile>;
+        setProfile((prev) => ({ ...prev, ...parsed }));
+      } catch {
+        setStatus("Saved data is invalid. Using defaults.");
+      }
     }
 
     if (typeof window !== "undefined" && "Notification" in window) {
@@ -88,8 +136,8 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, targetDate);
-  }, [targetDate]);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+  }, [profile]);
 
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -132,7 +180,7 @@ export default function Home() {
   }, []);
 
   const result = useMemo(() => {
-    const parsedTarget = parseInputDate(targetDate);
+    const parsedTarget = parseInputDate(profile.startDate);
 
     if (!parsedTarget) {
       return { days: 0, error: "Invalid date format." };
@@ -147,7 +195,12 @@ export default function Home() {
 
     const days = Math.floor((todayStart.getTime() - targetStart.getTime()) / MS_PER_DAY);
     return { days, error: "" };
-  }, [now, targetDate]);
+  }, [now, profile.startDate]);
+
+  const progressDegrees = useMemo(() => {
+    const normalized = ((result.days % 100) + 100) % 100;
+    return (normalized / 100) * 360;
+  }, [result.days]);
 
   useEffect(() => {
     if (result.error) {
@@ -225,7 +278,7 @@ export default function Home() {
           subscription,
           daysElapsed: result.days,
           badgeCount: result.days,
-          targetDate,
+          targetDate: profile.startDate,
         }),
       });
 
@@ -240,86 +293,183 @@ export default function Home() {
     }
   };
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const onImageUpload = async (
+    event: ChangeEvent<HTMLInputElement>,
+    key: "backgroundImage" | "leftAvatar" | "rightAvatar",
+  ) => {
+    const file = event.target.files?.[0];
 
-    if (result.error) {
-      setStatus(result.error);
+    if (!file) {
       return;
     }
 
-    setStatus("Date saved.");
+    if (!file.type.startsWith("image/")) {
+      setStatus("Please upload an image file.");
+      return;
+    }
+
+    try {
+      const dataUrl = await fileToDataUrl(file);
+      setProfile((prev) => ({ ...prev, [key]: dataUrl }));
+      setStatus("Image updated.");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Could not update image.");
+    }
   };
 
+  const resetProfile = () => {
+    setProfile(defaultProfile);
+    setStatus("Theme reset to defaults.");
+  };
+
+  const leftInitial = profile.leftName.trim().charAt(0).toUpperCase() || "A";
+  const rightInitial = profile.rightName.trim().charAt(0).toUpperCase() || "B";
+
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_#f6ead3_0%,_#efe2c7_35%,_#d7b98d_100%)] text-[#1b1308] font-[family-name:var(--font-geist-sans)]">
-      <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col justify-center px-6 py-14 sm:px-10">
-        <section className="rounded-3xl border border-[#7a1d1d]/30 bg-[#fff8ee]/85 p-6 shadow-[0_25px_60px_-20px_rgba(80,25,10,0.55)] backdrop-blur sm:p-10">
-          <p className="text-xs uppercase tracking-[0.2em] text-[#7a1d1d]">Progress Tracker PWA</p>
-          <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">Count the days that shaped your journey.</h1>
-          <p className="mt-4 max-w-2xl text-sm text-[#3f2d1e] sm:text-base">
-            Pick a starting date and the app keeps your day count up to date. When badge APIs are supported, the red number on the installed app icon matches your elapsed day count.
-          </p>
+    <div className="relative min-h-dvh overflow-hidden text-white">
+      <div className="absolute inset-0">
+        <Image
+          src={profile.backgroundImage}
+          alt="Couple background"
+          fill
+          priority
+          className="couple-bg animate-fade-in object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(16,25,55,0.38)_0%,rgba(33,44,96,0.24)_40%,rgba(255,255,255,0.24)_75%,rgba(255,255,255,0.9)_100%)]" />
+      </div>
 
-          <form className="mt-8 grid gap-4 sm:grid-cols-[1fr_auto]" onSubmit={onSubmit}>
-            <label className="flex flex-col gap-2 text-sm font-medium text-[#4a2b18]" htmlFor="target-date">
-              Start date
-              <input
-                id="target-date"
-                type="date"
-                value={targetDate}
-                max={getTodayInputValue()}
-                onChange={(event) => setTargetDate(event.target.value)}
-                className="rounded-xl border border-[#7a1d1d]/35 bg-white px-4 py-3 text-base outline-none transition focus:border-[#7a1d1d] focus:ring-2 focus:ring-[#7a1d1d]/30"
-                required
-              />
-            </label>
-            <button
-              type="submit"
-              className="rounded-xl bg-[#7a1d1d] px-5 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#fff8ee] transition hover:bg-[#5f1515]"
-            >
-              Save Date
-            </button>
-          </form>
+      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-[max(14px,env(safe-area-inset-top))]">
+        <header className="flex items-center justify-between text-white/90">
+          <p className="text-sm font-medium">{new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
+          <div className="flex items-center gap-2">
+            <Button size="icon-sm" variant="ghost" className="rounded-full bg-white/15 text-white hover:bg-white/25">
+              <BookOpen className="size-4" />
+            </Button>
+            <Button size="icon-sm" variant="ghost" className="rounded-full bg-white/15 text-white hover:bg-white/25">
+              <Camera className="size-4" />
+            </Button>
+            <Sheet>
+              <SheetTrigger render={<Button size="icon-sm" variant="ghost" className="rounded-full bg-white/15 text-white hover:bg-white/25" />}>
+                <Settings className="size-4" />
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[90vw] max-w-sm overflow-y-auto">
+                <SheetHeader>
+                  <SheetTitle>Couple Settings</SheetTitle>
+                  <SheetDescription>Customize names, anniversary date, and images for your mobile home screen.</SheetDescription>
+                </SheetHeader>
+                <div className="space-y-5 px-4 pb-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="startDate">Start date</Label>
+                    <Input
+                      id="startDate"
+                      type="date"
+                      value={profile.startDate}
+                      max={getTodayInputValue()}
+                      onChange={(event) => setProfile((prev) => ({ ...prev, startDate: event.target.value }))}
+                    />
+                  </div>
 
-          <article className="mt-8 rounded-2xl border border-[#7a1d1d]/25 bg-white/70 p-5">
-            <p className="text-sm uppercase tracking-[0.14em] text-[#7a1d1d]">Days Elapsed</p>
-            <p className="mt-2 text-5xl font-bold text-[#4d1111] sm:text-6xl">{result.error ? "--" : result.days}</p>
-            <p className="mt-2 text-sm text-[#4a2b18]">From {targetDate} to {getTodayInputValue()}</p>
-            {result.error ? <p className="mt-3 text-sm text-[#a11313]">{result.error}</p> : null}
-          </article>
+                  <div className="space-y-2">
+                    <Label htmlFor="leftName">Left name</Label>
+                    <Input
+                      id="leftName"
+                      value={profile.leftName}
+                      onChange={(event) => setProfile((prev) => ({ ...prev, leftName: event.target.value }))}
+                    />
+                  </div>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={enableNotifications}
-              className="rounded-xl border border-[#7a1d1d]/40 bg-[#fff8ee] px-4 py-3 text-sm font-semibold text-[#5f1515] transition hover:bg-[#f7ebdb]"
-            >
-              Enable Outside-App Notifications
-            </button>
-            <button
-              type="button"
-              onClick={sendTestNotification}
-              className="rounded-xl border border-[#7a1d1d]/40 bg-[#fff8ee] px-4 py-3 text-sm font-semibold text-[#5f1515] transition hover:bg-[#f7ebdb]"
-            >
-              Send Test Reminder
-            </button>
+                  <div className="space-y-2">
+                    <Label htmlFor="rightName">Right name</Label>
+                    <Input
+                      id="rightName"
+                      value={profile.rightName}
+                      onChange={(event) => setProfile((prev) => ({ ...prev, rightName: event.target.value }))}
+                    />
+                  </div>
+
+                  <Separator />
+
+                  <div className="space-y-2">
+                    <Label htmlFor="backgroundImage">Background image</Label>
+                    <Input id="backgroundImage" type="file" accept="image/*" onChange={(event) => void onImageUpload(event, "backgroundImage")} />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="leftAvatar">Left avatar</Label>
+                    <Input id="leftAvatar" type="file" accept="image/*" onChange={(event) => void onImageUpload(event, "leftAvatar")} />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="rightAvatar">Right avatar</Label>
+                    <Input id="rightAvatar" type="file" accept="image/*" onChange={(event) => void onImageUpload(event, "rightAvatar")} />
+                  </div>
+
+                  <Separator />
+
+                  <div className="space-y-2">
+                    <Button type="button" className="w-full" onClick={enableNotifications}>
+                      Enable icon badge + notifications
+                    </Button>
+                    <Button type="button" variant="outline" className="w-full" onClick={sendTestNotification}>
+                      Send test reminder
+                    </Button>
+                    <Button type="button" variant="ghost" className="w-full" onClick={resetProfile}>
+                      Reset defaults
+                    </Button>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
+        </header>
 
-          <div className="mt-5 rounded-xl border border-dashed border-[#7a1d1d]/35 bg-[#fff8ee]/60 px-4 py-3 text-sm text-[#4a2b18]">
-            <p>
-              Notification permission: <strong>{notificationPermission}</strong>
+        <main className="relative mt-10 flex flex-1 flex-col">
+          <section className="mx-auto w-full max-w-[310px] animate-scale-in">
+            <div
+              className="relative mx-auto h-[300px] w-[300px] rounded-full p-[6px]"
+              style={{
+                background: `conic-gradient(#ef7ad9 ${progressDegrees}deg, rgba(255,255,255,0.4) ${progressDegrees}deg 360deg)`,
+              }}
+            >
+              <div className="counter-core relative flex h-full w-full flex-col items-center justify-center rounded-full bg-white text-[#40515b] shadow-[0_20px_60px_-30px_rgba(14,19,38,0.8)]">
+                <p className="text-[32px] text-[#dd7fce]">{result.error ? "Chưa hợp lệ" : "đang yêu"}</p>
+                <p className="counter-number text-[84px] font-bold leading-none">{result.error ? "--" : result.days}</p>
+                <p className="text-[48px] leading-none text-[#8d61df]">ngày</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="mt-auto rounded-t-[44px] bg-white/95 px-6 pb-8 pt-16 text-[#363c4a] shadow-[0_-24px_40px_-30px_rgba(12,22,59,0.7)] backdrop-blur-xl">
+            <div className="-mt-28 flex items-end justify-between">
+              <div className="text-center">
+                <Avatar className="mx-auto size-28 border-4 border-white shadow-xl">
+                  <AvatarImage src={profile.leftAvatar} alt={profile.leftName} />
+                  <AvatarFallback>{leftInitial}</AvatarFallback>
+                </Avatar>
+                <p className="mt-3 text-4xl font-medium tracking-tight">{profile.leftName || "Left"}</p>
+              </div>
+              <div className="pb-4 text-center text-6xl text-red-500">❤</div>
+              <div className="text-center">
+                <Avatar className="mx-auto size-28 border-4 border-white shadow-xl">
+                  <AvatarImage src={profile.rightAvatar} alt={profile.rightName} />
+                  <AvatarFallback>{rightInitial}</AvatarFallback>
+                </Avatar>
+                <p className="mt-3 text-4xl font-medium tracking-tight">{profile.rightName || "Right"}</p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center justify-center gap-2 rounded-full bg-[#f7f3ff] px-4 py-2 text-sm text-[#7850c6]">
+              <Sparkles className="size-4" />
+              <span>From {profile.startDate} to {getTodayInputValue()}</span>
+            </div>
+
+            <p className="mt-3 text-center text-xs text-[#6d7482]">
+              Permission: {notificationPermission} | Badge target: {result.error ? 0 : result.days}
             </p>
-            <p>
-              Subscription: <strong>{subscription ? "active" : "inactive"}</strong>
-            </p>
-            <p>
-              Icon badge target: <strong>{result.error ? "0" : result.days}</strong>
-            </p>
-            <p className="mt-2 text-[#5f1515]">Status: {status}</p>
-          </div>
-        </section>
-      </main>
+            <p className="mt-1 text-center text-xs text-[#8f5aa6]">{status}</p>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }

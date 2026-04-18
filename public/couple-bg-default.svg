@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2400" role="img" aria-label="Default couple background">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#243a78"/>
+      <stop offset="55%" stop-color="#2e4d9a"/>
+      <stop offset="100%" stop-color="#5477c0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="2400" fill="url(#bg)"/>
+  <path d="M120 0h160v2400H120z" fill="#173064" opacity="0.32"/>
+  <path d="M420 0h210v2400H420z" fill="#19386f" opacity="0.36"/>
+  <path d="M780 0h150v2400H780z" fill="#132857" opacity="0.4"/>
+  <path d="M1010 0h120v2400h-120z" fill="#2e5997" opacity="0.3"/>
+</svg>
