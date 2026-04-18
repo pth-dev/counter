@@ -5,6 +5,8 @@ Web app that counts how many days have passed since a selected date.
 The app includes:
 - Installable PWA setup via manifest and service worker.
 - Push notification flow for outside-app reminders (iOS fallback for icon badge limitation).
+- Route-based i18n with 3 locales: Vietnamese (`/vi`), English (`/en`), Chinese (`/zh`).
+- Modular App Router architecture with split feature components and dictionaries.
 
 ## Run locally
 
@@ -14,6 +16,18 @@ pnpm dev
 ```
 
 Open http://localhost:3000.
+
+## i18n routing
+
+- Root path `/` auto-redirects by `Accept-Language` via `middleware.ts`.
+- Explicit locale routes:
+	- `/vi`
+	- `/en`
+	- `/zh`
+- Dictionary files:
+	- `messages/vi.json`
+	- `messages/en.json`
+	- `messages/zh.json`
 
 ## Optional VAPID configuration
 

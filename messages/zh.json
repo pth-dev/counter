@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "恋爱天数计数器",
+    "description": "移动优先的恋爱天数应用，支持图标角标提醒。"
+  },
+  "header": {
+    "bookAria": "日记",
+    "cameraAria": "相机",
+    "editAria": "启用内联编辑模式",
+    "editButton": "编辑",
+    "settingButton": "设置",
+    "settingsAria": "打开设置"
+  },
+  "counter": {
+    "relationshipLabel": "恋爱中",
+    "invalidLabel": "无效",
+    "dayUnit": "天",
+    "fromTo": "从 {start} 到 {end}"
+  },
+  "settings": {
+    "title": "情侣设置",
+    "description": "自定义语言、开始日期和背景图。",
+    "language": "语言",
+    "startDate": "开始日期",
+    "leftName": "左侧姓名",
+    "rightName": "右侧姓名",
+    "leftBirthday": "左侧生日",
+    "rightBirthday": "右侧生日",
+    "leftZodiac": "左侧星座",
+    "rightZodiac": "右侧星座",
+    "selectZodiac": "选择星座",
+    "backgroundImage": "背景图",
+    "leftAvatar": "左侧头像",
+    "rightAvatar": "右侧头像",
+    "tapToChangeAvatar": "点击更换头像",
+    "close": "关闭",
+    "enableNotifications": "启用角标与通知",
+    "sendTest": "发送测试通知",
+    "reset": "恢复默认"
+  },
+  "labels": {
+    "permission": "通知权限",
+    "badgeTarget": "角标目标值",
+    "leftFallback": "左",
+    "rightFallback": "右",
+    "coupleBackgroundAlt": "情侣背景图",
+    "notSet": "未设置"
+  },
+  "zodiac": {
+    "aries": "白羊座",
+    "taurus": "金牛座",
+    "gemini": "双子座",
+    "cancer": "巨蟹座",
+    "leo": "狮子座",
+    "virgo": "处女座",
+    "libra": "天秤座",
+    "scorpio": "天蝎座",
+    "sagittarius": "射手座",
+    "capricorn": "摩羯座",
+    "aquarius": "水瓶座",
+    "pisces": "双鱼座"
+  },
+  "permission": {
+    "granted": "已允许",
+    "denied": "已拒绝",
+    "default": "未决定",
+    "unsupported": "不支持"
+  },
+  "status": {
+    "ready": "已就绪",
+    "savedDataInvalid": "历史数据无效，已使用默认值。",
+    "serviceWorkerUnsupported": "浏览器不支持 Service Worker。",
+    "serviceWorkerFailed": "无法注册 Service Worker。",
+    "invalidDate": "日期格式无效。",
+    "futureDate": "开始日期不能晚于今天。",
+    "notificationUnsupported": "浏览器不支持通知。",
+    "permissionDenied": "通知权限未被授予。",
+    "pushUnsupported": "设备不支持推送通知。",
+    "notificationsEnabled": "通知已启用。",
+    "enableFirst": "请先启用通知。",
+    "vapidFailed": "无法获取 VAPID 密钥。",
+    "sendTestSuccess": "测试通知已发送。",
+    "sendTestFailed": "测试通知发送失败。",
+    "imageFileOnly": "请选择图片文件。",
+    "imageUpdated": "图片已更新。",
+    "imageUpdateFailed": "无法更新图片。",
+    "themeReset": "已恢复默认主题。"
+  },
+  "languageNames": {
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh": "中文"
+  }
+}

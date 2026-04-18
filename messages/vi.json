@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Đếm Ngày Yêu",
+    "description": "Ứng dụng đếm ngày yêu với giao diện mobile-first và badge ngoài icon."
+  },
+  "header": {
+    "bookAria": "Nhật ký",
+    "cameraAria": "Máy ảnh",
+    "editAria": "Bật chế độ chỉnh sửa",
+    "editButton": "Chỉnh sửa",
+    "settingButton": "Cài đặt",
+    "settingsAria": "Mở cài đặt"
+  },
+  "counter": {
+    "relationshipLabel": "đang yêu",
+    "invalidLabel": "Chưa hợp lệ",
+    "dayUnit": "ngày",
+    "fromTo": "Từ {start} đến {end}"
+  },
+  "settings": {
+    "title": "Cài đặt cặp đôi",
+    "description": "Tùy chỉnh ngôn ngữ, ngày bắt đầu và ảnh nền.",
+    "language": "Ngôn ngữ",
+    "startDate": "Ngày bắt đầu",
+    "leftName": "Tên bên trái",
+    "rightName": "Tên bên phải",
+    "leftBirthday": "Sinh nhật bên trái",
+    "rightBirthday": "Sinh nhật bên phải",
+    "leftZodiac": "Cung hoàng đạo bên trái",
+    "rightZodiac": "Cung hoàng đạo bên phải",
+    "selectZodiac": "Chọn cung hoàng đạo",
+    "backgroundImage": "Ảnh nền",
+    "leftAvatar": "Avatar bên trái",
+    "rightAvatar": "Avatar bên phải",
+    "tapToChangeAvatar": "Chạm để đổi ảnh",
+    "close": "Đóng",
+    "enableNotifications": "Bật badge + thông báo",
+    "sendTest": "Gửi thông báo test",
+    "reset": "Khôi phục mặc định"
+  },
+  "labels": {
+    "permission": "Quyền thông báo",
+    "badgeTarget": "Mục tiêu badge",
+    "leftFallback": "Trái",
+    "rightFallback": "Phải",
+    "coupleBackgroundAlt": "Ảnh nền cặp đôi",
+    "notSet": "Chưa thiết lập"
+  },
+  "zodiac": {
+    "aries": "Bạch Dương",
+    "taurus": "Kim Ngưu",
+    "gemini": "Song Tử",
+    "cancer": "Cự Giải",
+    "leo": "Sư Tử",
+    "virgo": "Xử Nữ",
+    "libra": "Thiên Bình",
+    "scorpio": "Bọ Cạp",
+    "sagittarius": "Nhân Mã",
+    "capricorn": "Ma Kết",
+    "aquarius": "Bảo Bình",
+    "pisces": "Song Ngư"
+  },
+  "permission": {
+    "granted": "Đã cho phép",
+    "denied": "Đã từ chối",
+    "default": "Chưa quyết định",
+    "unsupported": "Không hỗ trợ"
+  },
+  "status": {
+    "ready": "Sẵn sàng",
+    "savedDataInvalid": "Dữ liệu cũ bị lỗi, đã dùng mặc định.",
+    "serviceWorkerUnsupported": "Trình duyệt không hỗ trợ service worker.",
+    "serviceWorkerFailed": "Không thể đăng ký service worker.",
+    "invalidDate": "Định dạng ngày không hợp lệ.",
+    "futureDate": "Ngày bắt đầu phải là hôm nay hoặc trước hôm nay.",
+    "notificationUnsupported": "Trình duyệt không hỗ trợ thông báo.",
+    "permissionDenied": "Bạn chưa cấp quyền thông báo.",
+    "pushUnsupported": "Thiết bị không hỗ trợ push notification.",
+    "notificationsEnabled": "Đã bật thông báo.",
+    "enableFirst": "Vui lòng bật thông báo trước.",
+    "vapidFailed": "Không lấy được VAPID key.",
+    "sendTestSuccess": "Đã gửi thông báo test.",
+    "sendTestFailed": "Gửi thông báo test thất bại.",
+    "imageFileOnly": "Vui lòng chọn file ảnh.",
+    "imageUpdated": "Cập nhật ảnh thành công.",
+    "imageUpdateFailed": "Không thể cập nhật ảnh.",
+    "themeReset": "Đã khôi phục giao diện mặc định."
+  },
+  "languageNames": {
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh": "中文"
+  }
+}

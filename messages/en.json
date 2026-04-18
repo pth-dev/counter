@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Love Day Counter",
+    "description": "A mobile-first day counter with app icon badge support."
+  },
+  "header": {
+    "bookAria": "Journal",
+    "cameraAria": "Camera",
+    "editAria": "Enable inline edit mode",
+    "editButton": "Edit",
+    "settingButton": "Settings",
+    "settingsAria": "Open settings"
+  },
+  "counter": {
+    "relationshipLabel": "in love",
+    "invalidLabel": "Invalid",
+    "dayUnit": "days",
+    "fromTo": "From {start} to {end}"
+  },
+  "settings": {
+    "title": "Couple Settings",
+    "description": "Customize language, start date, and background image.",
+    "language": "Language",
+    "startDate": "Start date",
+    "leftName": "Left name",
+    "rightName": "Right name",
+    "leftBirthday": "Left birthday",
+    "rightBirthday": "Right birthday",
+    "leftZodiac": "Left zodiac",
+    "rightZodiac": "Right zodiac",
+    "selectZodiac": "Select zodiac",
+    "backgroundImage": "Background image",
+    "leftAvatar": "Left avatar",
+    "rightAvatar": "Right avatar",
+    "tapToChangeAvatar": "Tap to change avatar",
+    "close": "Close",
+    "enableNotifications": "Enable badge + notifications",
+    "sendTest": "Send test notification",
+    "reset": "Reset defaults"
+  },
+  "labels": {
+    "permission": "Notification permission",
+    "badgeTarget": "Badge target",
+    "leftFallback": "Left",
+    "rightFallback": "Right",
+    "coupleBackgroundAlt": "Couple background image",
+    "notSet": "Not set"
+  },
+  "zodiac": {
+    "aries": "Aries",
+    "taurus": "Taurus",
+    "gemini": "Gemini",
+    "cancer": "Cancer",
+    "leo": "Leo",
+    "virgo": "Virgo",
+    "libra": "Libra",
+    "scorpio": "Scorpio",
+    "sagittarius": "Sagittarius",
+    "capricorn": "Capricorn",
+    "aquarius": "Aquarius",
+    "pisces": "Pisces"
+  },
+  "permission": {
+    "granted": "Granted",
+    "denied": "Denied",
+    "default": "Default",
+    "unsupported": "Unsupported"
+  },
+  "status": {
+    "ready": "Ready",
+    "savedDataInvalid": "Saved data is invalid. Defaults were loaded.",
+    "serviceWorkerUnsupported": "Service worker is not supported.",
+    "serviceWorkerFailed": "Could not register service worker.",
+    "invalidDate": "Invalid date format.",
+    "futureDate": "Start date must be today or earlier.",
+    "notificationUnsupported": "Notifications are not supported.",
+    "permissionDenied": "Notification permission was not granted.",
+    "pushUnsupported": "Push notifications are not supported.",
+    "notificationsEnabled": "Notifications are enabled.",
+    "enableFirst": "Enable notifications first.",
+    "vapidFailed": "Failed to fetch VAPID key.",
+    "sendTestSuccess": "Test notification sent.",
+    "sendTestFailed": "Could not send test notification.",
+    "imageFileOnly": "Please upload an image file.",
+    "imageUpdated": "Image updated.",
+    "imageUpdateFailed": "Could not update image.",
+    "themeReset": "Theme reset to defaults."
+  },
+  "languageNames": {
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh": "中文"
+  }
+}

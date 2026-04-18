@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+  font-family: var(--font-manrope), "Segoe UI", sans-serif;
 }
 
 * {
@@ -12,8 +12,8 @@ body {
 
 @layer base {
   .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
+    --font-heading: var(--font-cormorant);
+    --font-sans: var(--font-manrope);
   }
   :root {
     --background: oklch(1 0 0);
@@ -115,26 +115,69 @@ body {
 
 @keyframes counter-pulse {
   0% {
-    box-shadow: 0 14px 46px -30px rgba(56, 73, 117, 0.95);
+    box-shadow: 0 14px 44px -30px rgba(59, 78, 119, 0.9);
   }
   50% {
-    box-shadow: 0 24px 54px -26px rgba(217, 108, 191, 0.55);
+    box-shadow: 0 24px 56px -26px rgba(240, 127, 145, 0.5);
   }
   100% {
-    box-shadow: 0 14px 46px -30px rgba(56, 73, 117, 0.95);
+    box-shadow: 0 14px 44px -30px rgba(59, 78, 119, 0.9);
+  }
+}
+
+@keyframes couple-float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-drift {
+  0% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.94;
   }
 }
 
 .couple-bg {
-  transition: filter 300ms ease;
+  transform: scale(1.03);
+  filter: saturate(1.05);
+  transition: filter 360ms ease, transform 360ms ease;
 }
 
 .counter-core {
-  animation: counter-pulse 4.2s ease-in-out infinite;
+  animation: counter-pulse 5s ease-in-out infinite;
 }
 
 .counter-number {
   letter-spacing: -0.02em;
+}
+
+.romance-display {
+  font-family: var(--font-cormorant), "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+.numeric-display {
+  font-family: var(--font-cormorant), var(--font-manrope), serif;
+}
+
+.ambient-shimmer {
+  animation: gradient-drift 14s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: couple-float 9s ease-in-out infinite;
 }
 
 .animate-fade-in {
@@ -149,8 +192,16 @@ body {
   .animate-fade-in,
   .animate-scale-in,
   .counter-core,
-  .couple-bg {
+  .couple-bg,
+  .ambient-shimmer,
+  .animate-float-slow {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .counter-core {
+    animation-duration: 6s;
   }
 }
