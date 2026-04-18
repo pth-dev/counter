@@ -1,30 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Day Counter PWA
 
-## Getting Started
+Web app that counts how many days have passed since a selected date.
 
-First, run the development server:
+The app includes:
+- Installable PWA setup via manifest and service worker.
+- Push notification flow for outside-app reminders (iOS fallback for icon badge limitation).
+
+## Run locally
 
 ```bash
+pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Optional VAPID configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For stable push notifications across server restarts, define VAPID keys in `.env.local`.
 
-## Learn More
+```bash
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=your_public_key
+VAPID_PRIVATE_KEY=your_private_key
+WEB_PUSH_SUBJECT=mailto:you@example.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+If keys are not set, the app generates ephemeral keys at runtime for quick development.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build and lint
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm lint
+pnpm build
+```
 
-## Deploy on Vercel
+## iOS PWA notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Install the app using Add to Home Screen in Safari.
+- iOS PWA does not reliably support badge count on icon via web APIs.
+- This project uses push notifications as the outside-app reminder path.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Current endpoints
+
+- GET `/api/push/vapid` returns the current VAPID public key.
+- POST `/api/push/test` sends a test push notification to one subscription.

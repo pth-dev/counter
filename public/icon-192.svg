@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Day Counter icon">
+  <rect width="192" height="192" rx="38" fill="#f5f2e8"/>
+  <circle cx="96" cy="96" r="66" fill="#9f1f1f"/>
+  <circle cx="96" cy="96" r="49" fill="#f5f2e8"/>
+  <text x="96" y="109" text-anchor="middle" font-size="36" font-family="Georgia, serif" fill="#9f1f1f">D</text>
+</svg>
