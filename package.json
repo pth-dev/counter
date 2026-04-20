@@ -6,7 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "metrics:build": "node ./scripts/check-build-metrics.mjs",
+    "ci:gate": "pnpm lint && pnpm build && pnpm metrics:build",
+    "lhci": "pnpm dlx @lhci/cli@0.15.1 autorun --config=./lighthouserc.json",
+    "ci:full": "pnpm ci:gate && pnpm lhci"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",

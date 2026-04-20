@@ -6,6 +6,17 @@ body {
   font-family: var(--font-manrope), "Segoe UI", sans-serif;
 }
 
+html,
+body {
+  min-height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -113,50 +124,10 @@ body {
   }
 }
 
-@keyframes counter-pulse {
-  0% {
-    box-shadow: 0 14px 44px -30px rgba(59, 78, 119, 0.9);
-  }
-  50% {
-    box-shadow: 0 24px 56px -26px rgba(240, 127, 145, 0.5);
-  }
-  100% {
-    box-shadow: 0 14px 44px -30px rgba(59, 78, 119, 0.9);
-  }
-}
-
-@keyframes couple-float {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-@keyframes gradient-drift {
-  0% {
-    opacity: 0.94;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.94;
-  }
-}
-
 .couple-bg {
   transform: scale(1.03);
   filter: saturate(1.05);
   transition: filter 360ms ease, transform 360ms ease;
-}
-
-.counter-core {
-  animation: counter-pulse 5s ease-in-out infinite;
 }
 
 .counter-number {
@@ -172,14 +143,6 @@ body {
   font-family: var(--font-cormorant), var(--font-manrope), serif;
 }
 
-.ambient-shimmer {
-  animation: gradient-drift 14s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: couple-float 9s ease-in-out infinite;
-}
-
 .animate-fade-in {
   animation: couple-fade-in 450ms ease-out;
 }
@@ -191,17 +154,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .animate-scale-in,
-  .counter-core,
   .couple-bg,
-  .ambient-shimmer,
-  .animate-float-slow {
+  [data-motion-loop] {
     animation: none !important;
     transition: none !important;
   }
 }
 
-@media (max-width: 640px) {
-  .counter-core {
-    animation-duration: 6s;
-  }
+[data-slot="sheet-content"] {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }

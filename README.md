@@ -48,6 +48,22 @@ pnpm lint
 pnpm build
 ```
 
+## Quality gates and metrics
+
+```bash
+pnpm metrics:build
+pnpm ci:gate
+pnpm lhci
+pnpm ci:full
+```
+
+- `metrics:build` checks JS/CSS bundle budgets from Next build manifests.
+- `ci:gate` runs lint + build + budget checks.
+- `lhci` runs Lighthouse CI against `/vi`, `/en`, `/zh` using `lighthouserc.json`.
+- `ci:full` runs the complete local release gate.
+
+The repository also includes a PR workflow at `.github/workflows/quality-gate.yml` to enforce these checks in CI.
+
 ## iOS PWA notes
 
 - Install the app using Add to Home Screen in Safari.

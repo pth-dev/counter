@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 
 import { CoupleCounterRing } from "@/features/couple/components/blocks/couple-counter-ring";
 import { CoupleProfilePanel } from "@/features/couple/components/blocks/couple-profile-panel";
@@ -9,7 +9,6 @@ import { CoupleStageShell } from "@/features/couple/components/layout/couple-sta
 import { CoupleTopBar } from "@/features/couple/components/layout/couple-top-bar";
 import { useCoupleState } from "@/features/couple/model";
 import type { CoupleDictionary } from "@/features/couple/model";
-import { getTodayInputValue } from "@/features/couple/lib/utils";
 import type { Locale } from "@/lib/i18n/config";
 
 type CoupleAppProps = {
@@ -18,23 +17,31 @@ type CoupleAppProps = {
 };
 
 export function CoupleApp({ locale, dictionary }: CoupleAppProps) {
-  const reduceMotion = useReducedMotion();
-
   const {
     profile,
     setProfile,
+    today,
     status,
     result,
     progressDegrees,
     permissionLabel,
     onImageUpload,
+    canInstall,
+    showIosInstallHint,
+    installApp,
+    reloadApp,
+    nativeApi,
+    enableNotifications,
+    disableNotifications,
+    sendTestNotification,
+    resetProfile,
   } = useCoupleState(dictionary);
   const [isEditMode, setIsEditMode] = useState(false);
 
-  const today = getTodayInputValue();
-  const rangeText = dictionary.counter.fromTo
-    .replace("{start}", profile.startDate)
-    .replace("{end}", today);
+  const rangeText = useMemo(
+    () => dictionary.counter.fromTo.replace("{start}", profile.startDate).replace("{end}", today),
+    [dictionary.counter.fromTo, profile.startDate, today],
+  );
 
   const mainVariants = {
     hidden: { opacity: 0 },
@@ -69,6 +76,15 @@ export function CoupleApp({ locale, dictionary }: CoupleAppProps) {
         today={today}
         onProfileChange={setProfile}
         onImageUpload={onImageUpload}
+        canInstall={canInstall}
+        showIosInstallHint={showIosInstallHint}
+        onInstallApp={installApp}
+        onReloadApp={reloadApp}
+        nativeApi={nativeApi}
+        onEnableNotifications={enableNotifications}
+        onDisableNotifications={disableNotifications}
+        onSendTestNotification={sendTestNotification}
+        onResetProfile={resetProfile}
         isEditMode={isEditMode}
         onToggleEditMode={() => setIsEditMode((prev) => !prev)}
       />
@@ -82,14 +98,6 @@ export function CoupleApp({ locale, dictionary }: CoupleAppProps) {
         <motion.section
           className="mx-auto w-full max-w-[360px]"
           variants={itemVariants}
-          animate={
-            reduceMotion
-              ? undefined
-              : {
-                  y: [0, -6, 0],
-                }
-          }
-          transition={{ duration: 4.8, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
         >
           <CoupleCounterRing
             progressDegrees={progressDegrees}
@@ -101,17 +109,7 @@ export function CoupleApp({ locale, dictionary }: CoupleAppProps) {
           />
         </motion.section>
 
-        <motion.div
-          variants={itemVariants}
-          animate={
-            reduceMotion
-              ? undefined
-              : {
-                  y: [0, -3, 0],
-                }
-          }
-          transition={{ duration: 5.4, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut", delay: 0.2 }}
-        >
+        <motion.div variants={itemVariants}>
           <CoupleProfilePanel
             profile={profile}
             dictionary={dictionary}

@@ -163,7 +163,7 @@ export function CoupleProfilePanel({
               onChange={(event) => setProfileValue({ leftName: event.target.value })}
               onBlur={closeInlineField}
               onKeyDown={handleInlineKeyDown}
-              className="mx-auto mt-3 h-11 w-full max-w-[172px] rounded-2xl border-[#f4d7cf] bg-white px-3 text-center text-base font-semibold"
+              className="mx-auto mt-3 h-11 w-full max-w-[min(92vw,172px)] rounded-2xl border-[#f4d7cf] bg-white px-3 text-center text-base font-semibold"
             />
           ) : (
             <button
@@ -187,38 +187,28 @@ export function CoupleProfilePanel({
                 onChange={(event) => setProfileValue({ leftBirthday: event.target.value, leftZodiac: "" })}
                 onBlur={closeInlineField}
                 onKeyDown={handleInlineKeyDown}
-                className="h-9 w-[156px] rounded-full border-[#f2dad3] bg-white px-3 text-xs"
+                className="h-10 w-full max-w-[160px] rounded-full border-[#f2dad3] bg-white px-3 text-xs"
               />
             ) : (
               <button
                 type="button"
                 onClick={() => isEditMode && setActiveField("leftBirthday")}
-                className={`h-9 rounded-full border px-3 text-xs font-medium ${isEditMode ? "border-[#f0d2ca] bg-white text-[#7d5d5a]" : "border-[#f4e5de] bg-[#fff3ed] text-[#765c59]"}`}
+                className={`h-10 rounded-full border px-3 text-xs font-medium ${isEditMode ? "border-[#f0d2ca] bg-white text-[#7d5d5a]" : "border-[#f4e5de] bg-[#fff3ed] text-[#765c59]"}`}
                 aria-label={dictionary.settings.leftBirthday}
               >
                 {leftBirthdayText}
               </button>
             )}
-            <span className="inline-flex h-9 items-center rounded-full border border-[#f4e5de] bg-[#fff8f4] px-3 text-xs font-medium text-[#765c59]">
+            <span className="inline-flex h-10 items-center rounded-full border border-[#f4e5de] bg-[#fff8f4] px-3 text-xs font-medium text-[#765c59]">
               {leftZodiacText}
             </span>
           </div>
         </motion.div>
 
         <motion.div className="pb-4 text-center" variants={itemVariants}>
-          <motion.div
-            className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_25%,#ffb6ab_0%,#ff5c79_45%,#da1f43_100%)] text-[34px] text-white shadow-[0_16px_30px_-18px_rgba(204,38,63,0.95)]"
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    scale: [1, 1.08, 1],
-                  }
-            }
-            transition={{ duration: 2.4, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-          >
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_25%,#ffb6ab_0%,#ff5c79_45%,#da1f43_100%)] text-[34px] text-white shadow-[0_16px_30px_-18px_rgba(204,38,63,0.95)]">
             ❤
-          </motion.div>
+          </div>
         </motion.div>
 
         <motion.div className="text-center" variants={itemVariants}>
@@ -254,7 +244,7 @@ export function CoupleProfilePanel({
               onChange={(event) => setProfileValue({ rightName: event.target.value })}
               onBlur={closeInlineField}
               onKeyDown={handleInlineKeyDown}
-              className="mx-auto mt-3 h-11 w-full max-w-[172px] rounded-2xl border-[#f4d7cf] bg-white px-3 text-center text-base font-semibold"
+              className="mx-auto mt-3 h-11 w-full max-w-[min(92vw,172px)] rounded-2xl border-[#f4d7cf] bg-white px-3 text-center text-base font-semibold"
             />
           ) : (
             <button
@@ -278,19 +268,19 @@ export function CoupleProfilePanel({
                 onChange={(event) => setProfileValue({ rightBirthday: event.target.value, rightZodiac: "" })}
                 onBlur={closeInlineField}
                 onKeyDown={handleInlineKeyDown}
-                className="h-9 w-[156px] rounded-full border-[#f2dad3] bg-white px-3 text-xs"
+                className="h-10 w-full max-w-[160px] rounded-full border-[#f2dad3] bg-white px-3 text-xs"
               />
             ) : (
               <button
                 type="button"
                 onClick={() => isEditMode && setActiveField("rightBirthday")}
-                className={`h-9 rounded-full border px-3 text-xs font-medium ${isEditMode ? "border-[#f0d2ca] bg-white text-[#7d5d5a]" : "border-[#f4e5de] bg-[#fff3ed] text-[#765c59]"}`}
+                className={`h-10 rounded-full border px-3 text-xs font-medium ${isEditMode ? "border-[#f0d2ca] bg-white text-[#7d5d5a]" : "border-[#f4e5de] bg-[#fff3ed] text-[#765c59]"}`}
                 aria-label={dictionary.settings.rightBirthday}
               >
                 {rightBirthdayText}
               </button>
             )}
-            <span className="inline-flex h-9 items-center rounded-full border border-[#f4e5de] bg-[#fff8f4] px-3 text-xs font-medium text-[#765c59]">
+            <span className="inline-flex h-10 items-center rounded-full border border-[#f4e5de] bg-[#fff8f4] px-3 text-xs font-medium text-[#765c59]">
               {rightZodiacText}
             </span>
           </div>

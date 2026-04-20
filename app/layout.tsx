@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Cormorant_Garamond, Geist_Mono, Manrope } from "next/font/google";
 
-import { defaultLocale } from "@/lib/i18n/config";
+import { ServiceWorkerBootstrap } from "@/components/pwa/service-worker-bootstrap";
+import { defaultLocale, isLocale } from "@/lib/i18n/config";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -42,19 +44,28 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
   themeColor: "#203b84",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const requestHeaders = await headers();
+  const localeHeader = requestHeaders.get("x-locale");
+  const htmlLang = localeHeader && isLocale(localeHeader) ? localeHeader : defaultLocale;
+
   return (
-    <html lang={defaultLocale}>
+    <html lang={htmlLang}>
       <body
         className={`${manrope.variable} ${cormorant.variable} ${geistMono.variable} antialiased`}
       >
+        <ServiceWorkerBootstrap />
         {children}
       </body>
     </html>

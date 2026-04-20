@@ -1,11 +1,33 @@
 {
   "name": "Day Counter",
   "short_name": "Counter",
+  "id": "/",
+  "scope": "/",
+  "lang": "vi",
   "description": "Track how many days have passed since a selected date.",
   "start_url": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f5f2e8",
   "theme_color": "#9f1f1f",
+  "categories": ["lifestyle", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Vietnamese",
+      "short_name": "VI",
+      "url": "/vi"
+    },
+    {
+      "name": "English",
+      "short_name": "EN",
+      "url": "/en"
+    },
+    {
+      "name": "Chinese",
+      "short_name": "ZH",
+      "url": "/zh"
+    }
+  ],
   "icons": [
     {
       "src": "/icon-192.svg",

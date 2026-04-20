@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useTransition } from "react";
+import { useCallback, useEffect, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -11,10 +11,34 @@ type LocaleSwitcherProps = {
   languageNames: Record<Locale, string>;
 };
 
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (updateCallback: () => void) => void;
+};
+
+function shouldForceHardNavigation() {
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  const inStandaloneMode =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone);
+  const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+  return inStandaloneMode && isIOS;
+}
+
 export function LocaleSwitcher({ locale, languageNames }: LocaleSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
+
+  const replaceRoute = useCallback(
+    (nextPath: string) => {
+      router.replace(nextPath, { scroll: false });
+    },
+    [router],
+  );
 
   useEffect(() => {
     const segments = pathname.split("/").filter(Boolean);
@@ -27,18 +51,29 @@ export function LocaleSwitcher({ locale, languageNames }: LocaleSwitcherProps) {
 
   const switchLocale = (nextLocale: Locale) => {
     const segments = pathname.split("/").filter(Boolean);
+    const nextPath =
+      segments.length === 0
+        ? `/${nextLocale}`
+        : `/${[nextLocale, ...segments.slice(1)].join("/")}`;
 
-    if (segments.length === 0) {
-      startTransition(() => {
-        router.replace(`/${nextLocale}`);
+    if (shouldForceHardNavigation()) {
+      window.location.replace(nextPath);
+      return;
+    }
+
+    const transitionDocument = document as ViewTransitionDocument;
+
+    if (typeof transitionDocument.startViewTransition === "function") {
+      transitionDocument.startViewTransition(() => {
+        startTransition(() => {
+          replaceRoute(nextPath);
+        });
       });
       return;
     }
 
-    segments[0] = nextLocale;
-
     startTransition(() => {
-      router.replace(`/${segments.join("/")}`);
+      replaceRoute(nextPath);
     });
   };
 

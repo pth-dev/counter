@@ -2,7 +2,8 @@ import type { Locale } from "@/lib/i18n/config";
 import type { CoupleProfile } from "@/features/couple/model/types";
 import { getTodayInputValue } from "@/features/couple/lib/utils";
 
-export const STORAGE_KEY = "couple-profile-v1";
+export const LEGACY_STORAGE_KEY = "couple-profile-v1";
+export const STORAGE_KEY = "couple-profile-v2";
 
 export const defaultProfile: CoupleProfile = {
   startDate: getTodayInputValue(),

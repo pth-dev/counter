@@ -1,9 +1,10 @@
 import type { ChangeEvent, Dispatch, SetStateAction } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Pencil, Settings2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { CoupleSettingsSheet } from "@/features/couple/components/settings/couple-settings-sheet";
+import type { UseCoupleNativeApisResult } from "@/features/couple/model";
 import type { CoupleDictionary, CoupleProfile, ProfileImageKey } from "@/features/couple/model/types";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -17,6 +18,15 @@ type CoupleTopBarProps = {
     event: ChangeEvent<HTMLInputElement>,
     key: ProfileImageKey,
   ) => Promise<void>;
+  canInstall: boolean;
+  showIosInstallHint: boolean;
+  onInstallApp: () => Promise<void>;
+  onReloadApp: () => void;
+  nativeApi: UseCoupleNativeApisResult;
+  onEnableNotifications: () => Promise<void>;
+  onDisableNotifications: () => Promise<void>;
+  onSendTestNotification: () => Promise<void>;
+  onResetProfile: () => void;
   isEditMode: boolean;
   onToggleEditMode: () => void;
 };
@@ -28,11 +38,18 @@ export function CoupleTopBar({
   today,
   onProfileChange,
   onImageUpload,
+  canInstall,
+  showIosInstallHint,
+  onInstallApp,
+  onReloadApp,
+  nativeApi,
+  onEnableNotifications,
+  onDisableNotifications,
+  onSendTestNotification,
+  onResetProfile,
   isEditMode,
   onToggleEditMode,
 }: CoupleTopBarProps) {
-  const reduceMotion = useReducedMotion();
-
   return (
     <motion.header
       initial={{ opacity: 0, y: -12, scale: 0.98 }}
@@ -44,14 +61,6 @@ export function CoupleTopBar({
         <motion.div
           whileHover={{ y: -1.5, scale: 1.04 }}
           whileTap={{ scale: 0.88 }}
-          animate={
-            reduceMotion
-              ? undefined
-              : {
-                  y: [0, -1.4, 0],
-                }
-          }
-          transition={{ duration: 2.1, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
         >
           <Button
             type="button"
@@ -79,19 +88,9 @@ export function CoupleTopBar({
               aria-label={dictionary.header.settingsAria}
               className="h-11 w-11 rounded-2xl border border-white/30 bg-white/10 p-0 text-white transition-transform duration-200 hover:-translate-y-[1px] hover:bg-white/20 active:scale-95"
             >
-              <motion.span
-                className="inline-flex"
-                animate={
-                  reduceMotion
-                    ? undefined
-                    : {
-                        rotate: [0, 6, -6, 0],
-                      }
-                }
-                transition={{ duration: 1.8, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-              >
+              <span className="inline-flex">
                 <Settings2 className="size-[18px]" />
-              </motion.span>
+              </span>
               <span className="sr-only">{dictionary.header.settingButton}</span>
             </Button>
           }
@@ -99,6 +98,15 @@ export function CoupleTopBar({
           today={today}
           onProfileChange={onProfileChange}
           onImageUpload={onImageUpload}
+          canInstall={canInstall}
+          showIosInstallHint={showIosInstallHint}
+          onInstallApp={onInstallApp}
+          onReloadApp={onReloadApp}
+          nativeApi={nativeApi}
+          onEnableNotifications={onEnableNotifications}
+          onDisableNotifications={onDisableNotifications}
+          onSendTestNotification={onSendTestNotification}
+          onResetProfile={onResetProfile}
         />
       </div>
     </motion.header>
